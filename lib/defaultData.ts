@@ -1,0 +1,88 @@
+// Default/fallback product data
+export const defaultProducts = [
+    {
+        _id: '1',
+        name: 'Premium Cotton Mattress',
+        category: 'mattresses',
+        description: 'Handcrafted with 100% pure cotton for ultimate comfort and breathability.',
+        price: 15000,
+        features: ['100% Pure Cotton', 'Handcrafted', 'Breathable', 'Customizable'],
+        imageUrl: '/products/cotton-mattress.jpg',
+        inStock: true,
+    },
+    {
+        _id: '2',
+        name: 'Luxury Memory Foam Mattress',
+        category: 'mattresses',
+        description: 'Advanced memory foam technology for superior support and pressure relief.',
+        price: 25000,
+        features: ['Memory Foam', 'Pressure Relief', 'Temperature Control', 'Durable'],
+        imageUrl: '/products/modern-mattress.jpg',
+        inStock: true,
+    },
+    {
+        _id: '3',
+        name: 'Organic Cotton Pillow',
+        category: 'pillows',
+        description: 'Soft, supportive pillows filled with premium organic cotton.',
+        price: 1500,
+        features: ['Organic Cotton', 'Hypoallergenic', 'Adjustable Fill', 'Washable'],
+        imageUrl: '/products/pillow.jpg',
+        inStock: true,
+    },
+    {
+        _id: '4',
+        name: 'Premium Bedsheet Set',
+        category: 'bedsheets',
+        description: 'Luxurious cotton bedsheets with elegant design and superior comfort.',
+        price: 3500,
+        features: ['100% Cotton', 'Thread Count 300', 'Fade Resistant', 'Easy Care'],
+        imageUrl: '/products/bedsheet.jpg',
+        inStock: true,
+    },
+    {
+        _id: '5',
+        name: 'Plush Comforter',
+        category: 'comforters',
+        description: 'Warm and cozy comforter perfect for all seasons.',
+        price: 5000,
+        features: ['Soft Fill', 'Machine Washable', 'All Season', 'Lightweight'],
+        imageUrl: '/products/comforter.jpg',
+        inStock: true,
+    },
+    {
+        _id: '6',
+        name: 'Ergonomic Neck Pillow',
+        category: 'pillows',
+        description: 'Specially designed to provide optimal neck support and alignment.',
+        price: 2000,
+        features: ['Ergonomic Design', 'Neck Support', 'Memory Foam', 'Travel Friendly'],
+        imageUrl: '/products/neck-pillow.jpg',
+        inStock: true,
+    },
+];
+
+// Default testimonials
+export const defaultTestimonials = [
+    {
+        _id: '1',
+        name: 'Priya Sharma',
+        role: 'Homemaker',
+        content: 'The cotton mattress from Babu Beds has transformed my sleep quality. It\'s incredibly comfortable and breathable. Highly recommend!',
+        rating: 5,
+    },
+    {
+        _id: '2',
+        name: 'Rajesh Kumar',
+        role: 'Business Owner',
+        content: 'Excellent quality and craftsmanship. The custom mattress fits perfectly and the customer service was outstanding.',
+        rating: 5,
+    },
+    {
+        _id: '3',
+        name: 'Anita Desai',
+        role: 'Interior Designer',
+        content: 'I recommend Babu Beds to all my clients. Their attention to detail and quality materials make them stand out.',
+        rating: 5,
+    },
+];
