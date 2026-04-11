@@ -54,12 +54,22 @@ function getRecommendedWeight(width: number, length: number): number {
 
 export default function CustomizationSection() {
     const [step, setStep] = useState(1);
+    
+    // Core selections
     const [selectedSize, setSelectedSize] = useState<any>(null);
-    const [customWidth, setCustomWidth] = useState('');
-    const [customLength, setCustomLength] = useState('');
     const [selectedCloth, setSelectedCloth] = useState<any>(null);
     const [selectedCotton, setSelectedCotton] = useState<any>(null);
     const [cottonWeight, setCottonWeight] = useState(0);
+
+    // Custom Data States
+    const [customWidth, setCustomWidth] = useState('');
+    const [customLength, setCustomLength] = useState('');
+    const [customWeightValue, setCustomWeightValue] = useState('');
+    const [isCustomWeight, setIsCustomWeight] = useState(false);
+
+    // Modal States
+    const [isSizeModalOpen, setIsSizeModalOpen] = useState(false);
+    const [isWeightModalOpen, setIsWeightModalOpen] = useState(false);
 
     const totalSteps = 5;
 
@@ -93,16 +103,10 @@ export default function CustomizationSection() {
         };
     };
 
-    const handleNext = () => {
-        if (step < totalSteps) {
-            // Auto-set recommended weight when moving to step 4
-            if (step === 3 && cottonWeight === 0) {
-                const { width, length } = getCurrentDimensions();
-                const recommended = getRecommendedWeight(width, length);
-                setCottonWeight(recommended);
-            }
-            setStep(step + 1);
-        }
+    const handleAutoAdvance = (nextStep: number) => {
+        setTimeout(() => {
+            setStep(nextStep);
+        }, 150); // 150ms delay makes it feel fast but provides visual feedback
     };
 
     const handleBack = () => {
@@ -117,20 +121,20 @@ export default function CustomizationSection() {
         setSelectedCloth(null);
         setSelectedCotton(null);
         setCottonWeight(0);
+        setCustomWeightValue('');
+        setIsCustomWeight(false);
     };
 
-    const isStepValid = () => {
-        if (step === 1) {
-            if (selectedSize?.id === 'custom') {
-                return customWidth && customLength && Number(customWidth) > 0 && Number(customLength) > 0;
-            }
-            return selectedSize !== null;
-        }
-        if (step === 2) return selectedCloth !== null;
-        if (step === 3) return selectedCotton !== null;
-        if (step === 4) return cottonWeight > 0;
-        return true;
-    };
+    const recommendedWeight = getCurrentDimensions().width && getCurrentDimensions().length
+        ? getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length)
+        : 0;
+    const lightWeight = Math.round(recommendedWeight * 0.8);
+    const heavyWeight = Math.round(recommendedWeight * 1.2);
+
+    const isCustomWeightSelected = isCustomWeight && cottonWeight > 0
+        && cottonWeight !== recommendedWeight
+        && cottonWeight !== lightWeight
+        && cottonWeight !== heavyWeight;
 
     return (
         <section id="customize" className={styles.section}>
@@ -149,20 +153,33 @@ export default function CustomizationSection() {
                     </p>
                 </motion.div>
 
-                {/* Progress Bar */}
+                {/* Progress Bar (Clickable for backward navigation) */}
                 <div className={styles.progressBar}>
-                    {[1, 2, 3, 4, 5].map((s) => (
-                        <div key={s} className={`${styles.progressStep} ${s <= step ? styles.active : ''}`}>
-                            <div className={styles.progressCircle}>{s}</div>
-                            <span className={styles.progressLabel}>
-                                {s === 1 && 'Size'}
-                                {s === 2 && 'Cloth'}
-                                {s === 3 && 'Cotton'}
-                                {s === 4 && 'Weight'}
-                                {s === 5 && 'Summary'}
-                            </span>
-                        </div>
-                    ))}
+                    {[1, 2, 3, 4, 5].map((s) => {
+                        const isCompleted = s < step;
+                        const isActive = s === step;
+                        
+                        return (
+                            <div 
+                                key={s} 
+                                className={`${styles.progressStep} ${isActive ? styles.active : ''} ${isCompleted ? styles.completed : ''}`}
+                                onClick={() => {
+                                    if (isCompleted) {
+                                        setStep(s);
+                                    }
+                                }}
+                            >
+                                <div className={styles.progressCircle}>{s}</div>
+                                <span className={styles.progressLabel}>
+                                    {s === 1 && 'Size'}
+                                    {s === 2 && 'Cloth'}
+                                    {s === 3 && 'Cotton'}
+                                    {s === 4 && 'Weight'}
+                                    {s === 5 && 'Summary'}
+                                </span>
+                            </div>
+                        );
+                    })}
                 </div>
 
                 {/* Configurator */}
@@ -184,49 +201,27 @@ export default function CustomizationSection() {
                                         <button
                                             key={size.id}
                                             className={`${styles.optionCard} ${selectedSize?.id === size.id ? styles.selected : ''}`}
-                                            onClick={() => setSelectedSize(size)}
+                                            onClick={() => {
+                                                setSelectedSize(size);
+                                                handleAutoAdvance(2);
+                                            }}
                                         >
                                             <span className={styles.optionName}>{size.name}</span>
-                                            <span className={styles.optionDimensions}>{size.width}" × {size.length}"</span>
+                                            <span className={styles.optionDimensions}>{size.width}&quot; × {size.length}&quot;</span>
                                         </button>
                                     ))}
                                     <button
                                         className={`${styles.optionCard} ${selectedSize?.id === 'custom' ? styles.selected : ''}`}
-                                        onClick={() => setSelectedSize({ id: 'custom', name: 'Custom Size' })}
+                                        onClick={() => setIsSizeModalOpen(true)}
                                     >
                                         <span className={styles.optionName}>Custom Size</span>
-                                        <span className={styles.optionDimensions}>Your dimensions</span>
+                                        <span className={styles.optionDimensions}>
+                                            {selectedSize?.id === 'custom' && customWidth && customLength 
+                                                ? `${customWidth}" × ${customLength}"` 
+                                                : 'Your dimensions'}
+                                        </span>
                                     </button>
                                 </div>
-
-                                {selectedSize?.id === 'custom' && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className={styles.customSizeInputs}
-                                    >
-                                        <div className={styles.inputGroup}>
-                                            <label>Width (inches)</label>
-                                            <input
-                                                type="number"
-                                                value={customWidth}
-                                                onChange={(e) => setCustomWidth(e.target.value)}
-                                                placeholder="e.g., 55"
-                                                className={styles.input}
-                                            />
-                                        </div>
-                                        <div className={styles.inputGroup}>
-                                            <label>Length (inches)</label>
-                                            <input
-                                                type="number"
-                                                value={customLength}
-                                                onChange={(e) => setCustomLength(e.target.value)}
-                                                placeholder="e.g., 75"
-                                                className={styles.input}
-                                            />
-                                        </div>
-                                    </motion.div>
-                                )}
                             </motion.div>
                         )}
 
@@ -246,7 +241,10 @@ export default function CustomizationSection() {
                                         <button
                                             key={cloth.id}
                                             className={`${styles.optionCard} ${selectedCloth?.id === cloth.id ? styles.selected : ''}`}
-                                            onClick={() => setSelectedCloth(cloth)}
+                                            onClick={() => {
+                                                setSelectedCloth(cloth);
+                                                handleAutoAdvance(3);
+                                            }}
                                         >
                                             <span className={styles.optionName}>{cloth.name}</span>
                                             <span className={styles.optionPrice}>₹{cloth.pricePerMeter}/meter</span>
@@ -272,7 +270,14 @@ export default function CustomizationSection() {
                                         <button
                                             key={cotton.id}
                                             className={`${styles.optionCard} ${selectedCotton?.id === cotton.id ? styles.selected : ''}`}
-                                            onClick={() => setSelectedCotton(cotton)}
+                                            onClick={() => {
+                                                setSelectedCotton(cotton);
+                                                if (cottonWeight === 0 && getCurrentDimensions().width) {
+                                                    const rec = getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length);
+                                                    setCottonWeight(rec);
+                                                }
+                                                handleAutoAdvance(4);
+                                            }}
                                         >
                                             <span className={styles.optionName}>{cotton.name}</span>
                                             <span className={styles.optionPrice}>₹{cotton.pricePerKg}/kg</span>
@@ -296,93 +301,56 @@ export default function CustomizationSection() {
                                 <div className={styles.weightInfo}>
                                     <span className={styles.weightInfoLabel}>Recommended:</span>
                                     <span className={styles.weightInfoValue}>
-                                        {getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length)} kg
+                                        {recommendedWeight} kg
                                     </span>
                                 </div>
                                 <div className={styles.optionsGrid}>
-                                    {/* Recommended weight option */}
                                     <button
-                                        className={`${styles.optionCard} ${cottonWeight === getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length)
-                                                ? styles.selected
-                                                : ''
-                                            }`}
-                                        onClick={() =>
-                                            setCottonWeight(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length))
-                                        }
+                                        className={`${styles.optionCard} ${cottonWeight === recommendedWeight && !isCustomWeight ? styles.selected : ''}`}
+                                        onClick={() => {
+                                            setCottonWeight(recommendedWeight);
+                                            setIsCustomWeight(false);
+                                            handleAutoAdvance(5);
+                                        }}
                                     >
                                         <span className={styles.optionName}>Recommended</span>
-                                        <span className={styles.optionWeight}>
-                                            {getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length)} kg
-                                        </span>
+                                        <span className={styles.optionWeight}>{recommendedWeight} kg</span>
                                         <span className={styles.optionBadge}>✓ Suggested</span>
                                     </button>
 
-                                    {/* Light option (-20%) */}
                                     <button
-                                        className={`${styles.optionCard} ${cottonWeight ===
-                                                Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 0.8)
-                                                ? styles.selected
-                                                : ''
-                                            }`}
-                                        onClick={() =>
-                                            setCottonWeight(
-                                                Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 0.8)
-                                            )
-                                        }
+                                        className={`${styles.optionCard} ${cottonWeight === lightWeight && !isCustomWeight ? styles.selected : ''}`}
+                                        onClick={() => {
+                                            setCottonWeight(lightWeight);
+                                            setIsCustomWeight(false);
+                                            handleAutoAdvance(5);
+                                        }}
                                     >
                                         <span className={styles.optionName}>Light</span>
-                                        <span className={styles.optionWeight}>
-                                            {Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 0.8)} kg
-                                        </span>
+                                        <span className={styles.optionWeight}>{lightWeight} kg</span>
                                         <span className={styles.optionDescription}>Softer feel</span>
                                     </button>
 
-                                    {/* Heavy option (+20%) */}
                                     <button
-                                        className={`${styles.optionCard} ${cottonWeight ===
-                                                Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 1.2)
-                                                ? styles.selected
-                                                : ''
-                                            }`}
-                                        onClick={() =>
-                                            setCottonWeight(
-                                                Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 1.2)
-                                            )
-                                        }
+                                        className={`${styles.optionCard} ${cottonWeight === heavyWeight && !isCustomWeight ? styles.selected : ''}`}
+                                        onClick={() => {
+                                            setCottonWeight(heavyWeight);
+                                            setIsCustomWeight(false);
+                                            handleAutoAdvance(5);
+                                        }}
                                     >
                                         <span className={styles.optionName}>Heavy</span>
-                                        <span className={styles.optionWeight}>
-                                            {Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 1.2)} kg
-                                        </span>
+                                        <span className={styles.optionWeight}>{heavyWeight} kg</span>
                                         <span className={styles.optionDescription}>Firmer support</span>
                                     </button>
 
-                                    {/* Custom weight option */}
                                     <button
-                                        className={`${styles.optionCard} ${cottonWeight > 0 &&
-                                                cottonWeight !== getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) &&
-                                                cottonWeight !== Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 0.8) &&
-                                                cottonWeight !== Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 1.2)
-                                                ? styles.selected
-                                                : ''
-                                            }`}
-                                        onClick={() => {
-                                            const customWeight = prompt(
-                                                `Enter custom weight in kg (Recommended: ${getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length)} kg):`
-                                            );
-                                            if (customWeight && Number(customWeight) > 0) {
-                                                setCottonWeight(Number(customWeight));
-                                            }
-                                        }}
+                                        className={`${styles.optionCard} ${isCustomWeightSelected ? styles.selected : ''}`}
+                                        onClick={() => setIsWeightModalOpen(true)}
                                     >
                                         <span className={styles.optionName}>Custom</span>
                                         <span className={styles.optionWeight}>
-                                            {cottonWeight > 0 &&
-                                                cottonWeight !== getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) &&
-                                                cottonWeight !== Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 0.8) &&
-                                                cottonWeight !== Math.round(getRecommendedWeight(getCurrentDimensions().width, getCurrentDimensions().length) * 1.2)
-                                                ? `${cottonWeight} kg`
-                                                : 'Enter Value'}
+                                            {isCustomWeightSelected ? `${cottonWeight} kg` : '—'}
                                         </span>
                                         <span className={styles.optionDescription}>Exact weight</span>
                                     </button>
@@ -406,7 +374,7 @@ export default function CustomizationSection() {
                                         <div className={styles.summaryRow}>
                                             <span className={styles.summaryLabel}>Size:</span>
                                             <span className={styles.summaryValue}>
-                                                {selectedSize?.name} ({getCurrentDimensions().width}" × {getCurrentDimensions().length}")
+                                                {selectedSize?.name} ({getCurrentDimensions().width}&quot; × {getCurrentDimensions().length}&quot;)
                                             </span>
                                         </div>
                                         <div className={styles.summaryRow}>
@@ -450,24 +418,138 @@ export default function CustomizationSection() {
                     </AnimatePresence>
                 </div>
 
-                {/* Navigation Buttons */}
-                {step < 5 && (
+                {/* Left Navigation Buttons (Back only) */}
+                {step < 5 && step > 1 && (
                     <div className={styles.navigation}>
-                        {step > 1 && (
-                            <button className={styles.btnSecondary} onClick={handleBack}>
-                                ← Back
-                            </button>
-                        )}
-                        <button
-                            className={styles.btnPrimary}
-                            onClick={handleNext}
-                            disabled={!isStepValid()}
-                        >
-                            {step === 4 ? 'Review Order' : 'Next →'}
+                        <button className={styles.btnSecondary} onClick={handleBack} style={{ maxWidth: '200px' }}>
+                            ← Back
                         </button>
                     </div>
                 )}
             </div>
+
+            {/* Custom Size Modal */}
+            <AnimatePresence>
+                {isSizeModalOpen && (
+                    <motion.div 
+                        className={styles.modalOverlay}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                    >
+                        <motion.div 
+                            className={styles.modalContent}
+                            initial={{ scale: 0.95, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.95, opacity: 0 }}
+                        >
+                            <h3 className={styles.modalTitle}>Custom Size</h3>
+                            <p className={styles.modalDesc}>Enter exact dimensions in inches.</p>
+                            
+                            <div className={styles.modalInputGroup}>
+                                <div className={styles.inputGroup}>
+                                    <label>Width</label>
+                                    <input
+                                        type="number"
+                                        value={customWidth}
+                                        onChange={(e) => setCustomWidth(e.target.value)}
+                                        placeholder="e.g., 55"
+                                        className={styles.input}
+                                        autoFocus
+                                    />
+                                </div>
+                                <div className={styles.inputGroup}>
+                                    <label>Length</label>
+                                    <input
+                                        type="number"
+                                        value={customLength}
+                                        onChange={(e) => setCustomLength(e.target.value)}
+                                        placeholder="e.g., 75"
+                                        className={styles.input}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className={styles.modalActions}>
+                                <button 
+                                    className={styles.modalBtnCancel}
+                                    onClick={() => setIsSizeModalOpen(false)}
+                                >
+                                    Cancel
+                                </button>
+                                <button 
+                                    className={styles.modalBtnSave}
+                                    disabled={!customWidth || !customLength || Number(customWidth) <= 0 || Number(customLength) <= 0}
+                                    onClick={() => {
+                                        setIsSizeModalOpen(false);
+                                        setSelectedSize({ id: 'custom', name: 'Custom Size' });
+                                        handleAutoAdvance(2);
+                                    }}
+                                >
+                                    Save & Continue
+                                </button>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* Custom Weight Modal */}
+            <AnimatePresence>
+                {isWeightModalOpen && (
+                    <motion.div 
+                        className={styles.modalOverlay}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                    >
+                        <motion.div 
+                            className={styles.modalContent}
+                            initial={{ scale: 0.95, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.95, opacity: 0 }}
+                        >
+                            <h3 className={styles.modalTitle}>Custom Weight</h3>
+                            <p className={styles.modalDesc}>Enter exact cotton weight in kg.</p>
+                            
+                            <div className={styles.modalInputGroup}>
+                                <div className={styles.inputGroup}>
+                                    <label>Weight (kg)</label>
+                                    <input
+                                        type="number"
+                                        value={customWeightValue}
+                                        onChange={(e) => setCustomWeightValue(e.target.value)}
+                                        placeholder="e.g., 25"
+                                        className={styles.input}
+                                        autoFocus
+                                    />
+                                </div>
+                            </div>
+
+                            <div className={styles.modalActions}>
+                                <button 
+                                    className={styles.modalBtnCancel}
+                                    onClick={() => setIsWeightModalOpen(false)}
+                                >
+                                    Cancel
+                                </button>
+                                <button 
+                                    className={styles.modalBtnSave}
+                                    disabled={!customWeightValue || Number(customWeightValue) <= 0}
+                                    onClick={() => {
+                                        setIsWeightModalOpen(false);
+                                        setIsCustomWeight(true);
+                                        setCottonWeight(Number(customWeightValue));
+                                        handleAutoAdvance(5);
+                                    }}
+                                >
+                                    Save & Continue
+                                </button>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 }

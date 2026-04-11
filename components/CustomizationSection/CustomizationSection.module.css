@@ -1,5 +1,5 @@
 .section {
-    padding: var(--space-16) 0;
+    padding: var(--space-10) 0;
     background: linear-gradient(180deg, var(--color-white) 0%, var(--color-off-white) 100%);
 }
 
@@ -12,7 +12,7 @@
 /* Header */
 .header {
     text-align: center;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-8);
 }
 
 .title {
@@ -38,7 +38,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-8);
     position: relative;
     max-width: 600px;
     margin-left: auto;
@@ -100,13 +100,36 @@
     color: var(--color-accent);
 }
 
+.progressStep.completed {
+    cursor: pointer;
+}
+
+.progressStep.completed:hover .progressCircle {
+    border-color: var(--color-terracotta);
+    background: var(--color-terracotta);
+    color: var(--color-white);
+    transform: scale(1.1);
+}
+
+.progressStep.completed:hover .progressLabel {
+    color: var(--color-terracotta);
+}
+
+.progressStep.active {
+    cursor: default;
+}
+
+.progressStep.active:hover .progressCircle {
+    transform: none;
+}
+
 /* Configurator */
 .configurator {
     background: var(--color-white);
     border-radius: var(--radius-xl);
     padding: var(--space-10);
     box-shadow: var(--shadow-lg);
-    min-height: 500px;
+    min-height: 420px;
     margin-bottom: var(--space-8);
 }
 
@@ -132,8 +155,8 @@
 
 .optionCard {
     background: var(--color-off-white);
-    border: 2px solid var(--color-gray-300);
-    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-gray-200);
+    border-radius: var(--radius-xl);
     padding: var(--space-6);
     display: flex;
     flex-direction: column;
@@ -142,6 +165,19 @@
     cursor: pointer;
     transition: all var(--transition-base);
     text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.optionCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: transparent;
+    transition: background var(--transition-base);
 }
 
 .optionCard:hover {
@@ -150,10 +186,18 @@
     box-shadow: var(--shadow-md);
 }
 
+.optionCard:hover::before {
+    background: linear-gradient(90deg, var(--color-terracotta), var(--color-rust));
+}
+
 .optionCard.selected {
-    background: linear-gradient(135deg, rgba(198, 123, 92, 0.1), rgba(139, 90, 60, 0.1));
+    background: linear-gradient(135deg, rgba(198, 123, 92, 0.08), rgba(139, 90, 60, 0.06));
     border-color: var(--color-accent);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 0 0 3px rgba(198, 123, 92, 0.12), var(--shadow-md);
+}
+
+.optionCard.selected::before {
+    background: linear-gradient(90deg, var(--color-terracotta), var(--color-rust));
 }
 
 .optionIcon {
@@ -173,6 +217,170 @@
     font-family: var(--font-body);
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
+}
+
+.optionPrice {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+}
+
+/* Modal Overlay UI */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+.modalContent {
+    background: var(--color-white);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.modalContent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-terracotta), var(--color-rust));
+}
+
+.modalTitle {
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+    text-align: center;
+}
+
+.modalDesc {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.modalInputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.modalActions {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.modalBtnCancel,
+.modalBtnSave {
+    flex: 1;
+    padding: var(--space-4) var(--space-6);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: center;
+}
+
+.modalBtnCancel {
+    background: var(--color-gray-100);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-gray-200);
+}
+
+.modalBtnCancel:hover {
+    background: var(--color-gray-200);
+    color: var(--color-text-primary);
+}
+
+.modalBtnSave {
+    background: linear-gradient(135deg, var(--color-terracotta), var(--color-rust));
+    color: var(--color-white);
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.modalBtnSave:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.modalBtnSave:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.inputGroup label {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.input {
+    padding: var(--space-4) var(--space-5);
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    background: var(--color-off-white);
+    border: 2px solid var(--color-gray-200);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+    outline: none;
+    width: 100%;
+    -moz-appearance: textfield;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input:focus {
+    border-color: var(--color-terracotta);
+    background: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(198, 123, 92, 0.15);
+}
+
+.input::placeholder {
+    color: var(--color-gray-400);
+    font-weight: var(--font-weight-normal);
+}
+
+.inputUnit {
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    margin-top: var(--space-1);
 }
 
 /* Weight Info */
@@ -369,7 +577,7 @@
 /* Responsive */
 @media (max-width: 768px) {
     .section {
-        padding: var(--space-12) 0;
+        padding: var(--space-8) 0;
     }
 
     .container {
@@ -385,7 +593,13 @@
     }
 
     .progressBar {
-        margin-bottom: var(--space-8);
+        margin-bottom: var(--space-6);
+    }
+
+    .progressCircle {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
     }
 
     .progressLabel {
@@ -393,16 +607,37 @@
     }
 
     .configurator {
-        padding: var(--space-6);
-        min-height: 400px;
+        padding: var(--space-5);
+        min-height: 350px;
     }
 
     .stepTitle {
         font-size: var(--font-size-xl);
+        margin-bottom: var(--space-5);
     }
 
     .optionsGrid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+    }
+
+    .optionCard {
+        padding: var(--space-4);
+        gap: var(--space-2);
+    }
+
+    .optionName {
+        font-size: var(--font-size-base);
+    }
+
+    .customSizeInputs {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+    }
+
+    .input {
+        padding: var(--space-3) var(--space-4);
+        font-size: var(--font-size-base);
     }
 
     .navigation {
@@ -412,5 +647,19 @@
     .btnPrimary,
     .btnSecondary {
         width: 100%;
+    }
+
+    .summary {
+        gap: var(--space-4);
+    }
+
+    .summaryCard {
+        padding: var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .optionsGrid {
+        grid-template-columns: 1fr;
     }
 }

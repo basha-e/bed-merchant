@@ -1,5 +1,5 @@
 .section {
-    padding: var(--space-16) 0;
+    padding: var(--space-10) 0;
     background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-off-white) 100%);
     position: relative;
 }
@@ -7,7 +7,7 @@
 /* Header */
 .header {
     text-align: center;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-8);
 }
 
 .title {
@@ -29,7 +29,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: var(--space-8);
-    margin-bottom: var(--space-16);
 }
 
 .materialCard {
@@ -112,124 +111,10 @@
     border: 1px solid var(--color-gray-200);
 }
 
-/* Process Section */
-.processSection {
-    margin-bottom: var(--space-16);
-    padding: var(--space-10) 0;
-}
-
-.processTitle {
-    font-size: var(--font-size-3xl);
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    text-align: center;
-    margin-bottom: var(--space-10);
-}
-
-.processGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-6);
-}
-
-.processCard {
-    display: flex;
-    gap: var(--space-5);
-    padding: var(--space-6);
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(10px);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-gray-200);
-    transition: all var(--transition-base);
-}
-
-.processCard:hover {
-    background: var(--color-white);
-    transform: translateX(8px);
-    box-shadow: var(--shadow-md);
-}
-
-.stepNumber {
-    flex-shrink: 0;
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--color-terracotta), var(--color-rust));
-    color: var(--color-white);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
-    font-family: var(--font-display);
-}
-
-.stepContent {
-    flex: 1;
-}
-
-.stepTitle {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-2);
-}
-
-.stepDescription {
-    font-size: var(--font-size-base);
-    color: var(--color-text-secondary);
-    line-height: var(--line-height-relaxed);
-}
-
-/* Quality Commitment */
-.commitment {
-    background: var(--color-white);
-    border-radius: var(--radius-xl);
-    padding: var(--space-10);
-    box-shadow: var(--shadow-lg);
-    text-align: center;
-}
-
-.commitmentContent {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.commitmentTitle {
-    font-size: var(--font-size-3xl);
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-5);
-}
-
-.commitmentText {
-    font-size: var(--font-size-lg);
-    color: var(--color-text-secondary);
-    line-height: var(--line-height-relaxed);
-    margin-bottom: var(--space-6);
-}
-
-.certifications {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-}
-
-.certBadge {
-    padding: var(--space-3) var(--space-5);
-    background: linear-gradient(135deg, var(--color-cream-dark), var(--color-beige));
-    color: var(--color-text-primary);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-    border: 2px solid var(--color-terracotta);
-}
-
 /* Responsive Design */
 @media (max-width: 768px) {
     .section {
-        padding: var(--space-12) 0;
+        padding: var(--space-8) 0;
     }
 
     .title {
@@ -239,32 +124,5 @@
     .materialsGrid {
         grid-template-columns: 1fr;
         gap: var(--space-6);
-    }
-
-    .processGrid {
-        grid-template-columns: 1fr;
-    }
-
-    .processCard {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .stepNumber {
-        margin: 0 auto;
-    }
-
-    .commitment {
-        padding: var(--space-6);
-    }
-
-    .certifications {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .certBadge {
-        width: 100%;
-        max-width: 250px;
     }
 }

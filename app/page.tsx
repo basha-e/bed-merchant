@@ -4,27 +4,13 @@ import CraftsmanshipSection from "@/components/CraftsmanshipSection/Craftsmanshi
 import AboutSection from "@/components/AboutSection/AboutSection";
 import CustomizationSection from "@/components/CustomizationSection/CustomizationSection";
 import ContactSection from "@/components/ContactSection/ContactSection";
-import { getProducts, getTestimonials } from "@/lib/data";
 import { defaultProducts, defaultTestimonials } from "@/lib/defaultData";
 
-export default async function Home() {
-  // Fetch data from CMS, fallback to default data if CMS is not configured
-  let products = await getProducts();
-  let testimonials = await getTestimonials();
-
-  // Use default data if CMS returns empty
-  if (products.length === 0) {
-    products = defaultProducts;
-  }
-
-  if (testimonials.length === 0) {
-    testimonials = defaultTestimonials;
-  }
-
+export default function Home() {
   return (
     <main>
       <Hero />
-      <ProductCatalog products={products} />
+      <ProductCatalog products={defaultProducts} />
       <CraftsmanshipSection />
       <AboutSection />
       <CustomizationSection />
@@ -32,4 +18,3 @@ export default async function Home() {
     </main>
   );
 }
-

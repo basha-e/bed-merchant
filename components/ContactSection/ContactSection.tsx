@@ -22,11 +22,41 @@ export default function ContactSection() {
                 </motion.div>
 
                 <div className={styles.contentGrid}>
-                    {/* Contact Info */}
+                    {/* Left Column: Contact Form */}
+                    <motion.div
+                        className={styles.formContainer}
+                        initial={{ opacity: 0, x: -30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                    >
+                        <h3 className={styles.formTitle}>Send us a Message</h3>
+                        <form className={styles.form} onSubmit={(e) => { e.preventDefault(); alert('Message sent!'); }}>
+                            <div className={styles.formGroup}>
+                                <label className={styles.label}>Name</label>
+                                <input type="text" className={styles.input} placeholder="Your Full Name" required />
+                            </div>
+                            <div className={styles.formGroup}>
+                                <label className={styles.label}>Email</label>
+                                <input type="email" className={styles.input} placeholder="your.email@example.com" required />
+                            </div>
+                            <div className={styles.formGroup}>
+                                <label className={styles.label}>Phone (Optional)</label>
+                                <input type="tel" className={styles.input} placeholder="+91 98765 43210" />
+                            </div>
+                            <div className={styles.formGroup}>
+                                <label className={styles.label}>Message</label>
+                                <textarea className={styles.textarea} placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" className={styles.submitButton}>Send Message</button>
+                        </form>
+                    </motion.div>
+
+                    {/* Right Column: Contact Info */}
                     <motion.div
                         className={styles.infoContainer}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, x: 30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
@@ -97,16 +127,6 @@ export default function ContactSection() {
                                     <span className={styles.mapSubtext}>Add your Google Maps API key</span>
                                 </p>
                             </div>
-                        </div>
-
-                        {/* CTA */}
-                        <div className={styles.cta}>
-                            <p className={styles.ctaText}>
-                                Experience our products in person at our showroom
-                            </p>
-                            <button className={styles.ctaButton}>
-                                Schedule a Visit
-                            </button>
                         </div>
                     </motion.div>
                 </div>

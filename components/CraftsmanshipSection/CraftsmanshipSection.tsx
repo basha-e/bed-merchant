@@ -30,29 +30,6 @@ const materials = [
     }
 ];
 
-const craftProcess = [
-    {
-        id: 1,
-        title: 'Material Selection',
-        description: 'We carefully source the finest cotton materials, ensuring quality at every step.'
-    },
-    {
-        id: 2,
-        title: 'Expert Craftsmanship',
-        description: 'Skilled artisans handcraft each mattress with decades of traditional expertise.'
-    },
-    {
-        id: 3,
-        title: 'Quality Assurance',
-        description: 'Every product undergoes rigorous testing to meet our premium standards.'
-    },
-    {
-        id: 4,
-        title: 'Final Inspection',
-        description: 'Detailed inspection ensures perfection before delivery to your home.'
-    }
-];
-
 export default function CraftsmanshipSection() {
     return (
         <section className={styles.section}>
@@ -105,58 +82,6 @@ export default function CraftsmanshipSection() {
                         </motion.div>
                     ))}
                 </div>
-
-                {/* Craftsmanship Process */}
-                <motion.div
-                    className={styles.processSection}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                >
-                    <h3 className={styles.processTitle}>Our Crafting Process</h3>
-                    <div className={styles.processGrid}>
-                        {craftProcess.map((step, index) => (
-                            <motion.div
-                                key={step.id}
-                                className={styles.processCard}
-                                initial={{ opacity: 0, x: -30 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                            >
-                                <div className={styles.stepNumber}>{step.id}</div>
-                                <div className={styles.stepContent}>
-                                    <h4 className={styles.stepTitle}>{step.title}</h4>
-                                    <p className={styles.stepDescription}>{step.description}</p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-
-                {/* Quality Commitment */}
-                <motion.div
-                    className={styles.commitment}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <div className={styles.commitmentContent}>
-                        <h3 className={styles.commitmentTitle}>Our Quality Commitment</h3>
-                        <p className={styles.commitmentText}>
-                            Every Babu Beds product is crafted with meticulous attention to detail,
-                            combining traditional techniques with modern quality standards. We use only
-                            the finest materials and employ skilled artisans who take pride in their work.
-                        </p>
-                        <div className={styles.certifications}>
-                            <div className={styles.certBadge}>✓ Quality Tested</div>
-                            <div className={styles.certBadge}>✓ Eco-Friendly</div>
-                            <div className={styles.certBadge}>✓ Handcrafted</div>
-                        </div>
-                    </div>
-                </motion.div>
             </div>
         </section>
     );

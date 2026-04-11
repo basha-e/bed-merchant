@@ -18,6 +18,17 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on resize to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const navLinks = [
     { href: '#products', label: 'Products' },
     { href: '#customize', label: 'Customize' },
@@ -75,33 +86,26 @@ export default function Navigation() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <motion.div
-          className={styles.mobileMenu}
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={styles.mobileNavLink}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+      {/* Mobile Menu — uses class toggle instead of conditional render */}
+      <div className={`${styles.mobileMenu} ${isMobileMenuOpen ? styles.mobileMenuOpen : ''}`}>
+        {navLinks.map((link) => (
           <Link
-            href="#customize"
-            className={styles.mobileCtaButton}
+            key={link.href}
+            href={link.href}
+            className={styles.mobileNavLink}
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            Get Custom Quote
+            {link.label}
           </Link>
-        </motion.div>
-      )}
+        ))}
+        <Link
+          href="#customize"
+          className={styles.mobileCtaButton}
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          Get Custom Quote
+        </Link>
+      </div>
     </motion.nav>
   );
 }

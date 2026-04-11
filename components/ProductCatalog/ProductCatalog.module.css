@@ -1,5 +1,5 @@
 .catalog {
-    padding: var(--space-16) 0;
+    padding: var(--space-10) 0;
     background: var(--color-off-white);
 }
 
@@ -74,7 +74,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     gap: var(--space-8);
-    margin-bottom: var(--space-16);
+    margin-bottom: var(--space-10);
 }
 
 /* CTA Section */
@@ -120,6 +120,7 @@
 }
 
 .ctaButton:hover {
+    color: var(--color-white);
     transform: translateY(-3px);
     box-shadow: var(--shadow-xl);
 }
@@ -134,7 +135,7 @@
 
 @media (max-width: 768px) {
     .catalog {
-        padding: var(--space-12) 0;
+        padding: var(--space-8) 0;
     }
 
     .container {
