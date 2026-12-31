@@ -50,7 +50,7 @@
 .whatsappNote { margin-top: .55rem; font-size: .65rem; text-align: center; }
 @media (max-width: 62rem) { .builder { grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; } .sizeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .materialGrid { grid-template-columns: 1fr; } }
 @media (max-width: 48rem) {
-    .page { padding: 2rem 0 10rem; }
+    .page { min-height: auto; padding: 2rem 0 3rem; }
     .shell { width: min(100% - 2rem, 80rem); }
     .intro { margin-bottom: 2rem; }
     .intro h1 { font-size: clamp(3rem, 14vw, 4.6rem); }
@@ -61,14 +61,13 @@
     .materialGrid { grid-template-columns: 1fr; gap: .55rem; }
     .materialCard { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .7rem; padding: .5rem; }
     .materialImage { min-height: 6.25rem; }
-    .summary { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .8rem; padding: .7rem 1rem max(.7rem, env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--border); background: rgb(255 253 248 / 97%); box-shadow: 0 -.5rem 1.5rem rgb(23 43 58 / 9%); backdrop-filter: blur(12px); }
-    .summaryEyebrow { grid-column: 1; font-size: .55rem; }
-    .summary h2 { grid-column: 1; margin-top: .1rem; font-size: 1rem; }
-    .summaryList { display: flex; grid-column: 1; gap: .8rem; min-width: 0; margin: .35rem 0 0; }
-    .summaryList > div { display: grid; min-width: 0; gap: .1rem; padding: 0; border: 0; }
-    .summaryList dt { font-size: .52rem; }
-    .summaryList dd { overflow: hidden; font-size: .65rem; text-overflow: ellipsis; white-space: nowrap; }
-    .summaryList dd small, .summaryNote, .whatsappNote { display: none; }
-    .requestButton { grid-column: 2; grid-row: 1 / span 3; min-height: 2.8rem; margin: 0; padding: .65rem .85rem; font-size: .75rem; white-space: nowrap; }
+    .summary { position: static; margin-top: 2.5rem; padding: 1rem; }
+    .summary h2 { font-size: 1.5rem; }
+    .summaryList { margin-top: .75rem; }
+    .summaryList > div { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; gap: .7rem; }
+    .summaryList dd { text-align: right; }
+    .summaryNote { margin-top: .8rem; }
+    .requestButton { width: 100%; margin-top: .9rem; }
+    .whatsappNote { margin-top: .55rem; }
 }
-@media (max-width: 24rem) { .materialCard { grid-template-columns: 5.5rem minmax(0, 1fr); } .summary { column-gap: .45rem; padding-inline: .65rem; } .summaryList { gap: .45rem; } .requestButton { gap: .25rem; padding-inline: .6rem; } }
+@media (max-width: 24rem) { .materialCard { grid-template-columns: 5.5rem minmax(0, 1fr); } .summaryList > div { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .5rem; } }
