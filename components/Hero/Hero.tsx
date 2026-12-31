@@ -1,73 +1,33 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
+import type { ImagePosition } from '@/lib/site-media';
 import styles from './Hero.module.css';
 
-export default function Hero() {
+export default function Hero({ image, position }: { image: string; position: ImagePosition }) {
+    const reduceMotion = useReducedMotion();
+
     return (
-        <section className={styles.hero}>
-            <div className={styles.overlay}></div>
-
-            <div className={styles.content}>
-                <motion.div
-                    className={styles.textContent}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                >
-                    <motion.h1
-                        className={styles.title}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.4 }}
-                    >
-                        Crafted Comfort,
-                        <br />
-                        <span className={styles.titleAccent}>Naturally Yours</span>
-                    </motion.h1>
-
-                    <motion.p
-                        className={styles.subtitle}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.6 }}
-                    >
-                        Experience the art of handcrafted cotton bedding. Each piece is meticulously designed
-                        to bring you the perfect blend of luxury, comfort, and timeless elegance.
-                    </motion.p>
-
-                    <motion.div
-                        className={styles.ctaGroup}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.8 }}
-                    >
-                        <a href="#products" className={styles.btnPrimary}>
-                            Explore Collection
-                        </a>
-                        <a href="#customize" className={styles.btnSecondary}>
-                            Custom Design
-                        </a>
-                    </motion.div>
-                </motion.div>
-
-                {/* Scroll Indicator */}
-                <motion.div
-                    className={styles.scrollIndicator}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 1.2 }}
-                >
-                    <div className={styles.scrollMouse}>
-                        <div className={styles.scrollWheel}></div>
+        <section className={styles.hero} aria-labelledby="hero-title">
+            <div className={styles.inner}>
+                <motion.div className={styles.copy} initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}>
+                    <p className={styles.eyebrow}>BABU BEDS <span /> BEDDING &amp; MATTRESSES</p>
+                    <h1 id="hero-title" className={styles.title}>A bed that feels <em>like yours.</em></h1>
+                    <p className={styles.description}>Patterns, fabrics, and made-to-fit bedding for the way you live.</p>
+                    <div className={styles.actions}>
+                        <Link href="#our-work" className={styles.primaryAction}>See the work <span aria-hidden="true">↗</span></Link>
+                        <Link href="/quote" className={styles.secondaryAction}>Get a quote</Link>
                     </div>
-                    <span className={styles.scrollText}>Scroll to discover</span>
+                </motion.div>
+                <motion.div className={styles.visual} initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}>
+                    <Image src={image} alt="Bedding shown in the selected hero photo" fill priority sizes="(max-width: 48rem) 100vw, 52vw" className={styles.heroImage} style={{ objectPosition: position }} />
+                    <div className={styles.imageNote}><span className={styles.noteMark}>01</span><span>Made to feel at home</span></div>
+                    <span className={styles.imageOrb} aria-hidden="true">B</span>
                 </motion.div>
             </div>
-
-            {/* Decorative Elements */}
-            <div className={styles.decorativeCircle1}></div>
-            <div className={styles.decorativeCircle2}></div>
+            <a className={styles.scrollCue} href="#our-work"><span /> Scroll to explore</a>
         </section>
     );
 }

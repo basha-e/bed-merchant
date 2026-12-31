@@ -1,86 +1,43 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Reveal from '@/components/ui/Reveal';
+import type { ClothPhoto } from '@/lib/site-media';
 import styles from './CraftsmanshipSection.module.css';
 
-const materials = [
-    {
-        id: 1,
-        name: 'Premium White Cotton',
-        description: 'Soft, breathable, and naturally hypoallergenic cotton for ultimate comfort.',
-        image: '/images/cotton-white.png',
-        features: ['100% Natural', 'Breathable', 'Hypoallergenic'],
-        badge: 'Premium Quality'
-    },
-    {
-        id: 2,
-        name: 'Organic Cotton',
-        description: 'Eco-friendly organic cotton grown without harmful pesticides or chemicals.',
-        image: '/images/cotton-organic.png',
-        features: ['Eco-Friendly', 'Chemical-Free', 'Sustainable'],
-        badge: 'Certified Organic'
-    },
-    {
-        id: 3,
-        name: 'Luxury Cotton Blend',
-        description: 'Premium blend combining softness, durability, and exceptional comfort.',
-        image: '/images/cotton-luxury.png',
-        features: ['Ultra-Soft', 'Durable', 'Premium Blend'],
-        badge: 'Luxury Grade'
-    }
-];
+export default function CraftsmanshipSection({ cloths }: { cloths: ClothPhoto[] }) {
+    const visibleCloths = cloths.filter((cloth) => cloth.visible);
 
-export default function CraftsmanshipSection() {
     return (
-        <section className={styles.section}>
-            <div className="container">
-                {/* Section Header */}
-                <motion.div
-                    className={styles.header}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <h2 className={styles.title}>Materials & Craftsmanship</h2>
-                    <p className={styles.subtitle}>
-                        Discover the premium materials and traditional craftsmanship that make our products exceptional
-                    </p>
-                </motion.div>
-
-                {/* Material Cards */}
-                <div className={styles.materialsGrid}>
-                    {materials.map((material, index) => (
-                        <motion.div
-                            key={material.id}
-                            className={styles.materialCard}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.15 }}
-                            whileHover={{ y: -8 }}
-                        >
-                            <div className={styles.imageContainer}>
-                                <img
-                                    src={material.image}
-                                    alt={material.name}
-                                    className={styles.materialImage}
-                                />
-                                <span className={styles.badge}>{material.badge}</span>
-                            </div>
-                            <div className={styles.cardContent}>
-                                <h3 className={styles.materialName}>{material.name}</h3>
-                                <p className={styles.materialDescription}>{material.description}</p>
-                                <div className={styles.features}>
-                                    {material.features.map((feature, idx) => (
-                                        <span key={idx} className={styles.featureTag}>
-                                            {feature}
-                                        </span>
-                                    ))}
+        <section id="materials" className={styles.section}>
+            <div className={`container ${styles.container}`}>
+                <Reveal>
+                    <header className={styles.header}>
+                        <div>
+                            <p className={styles.eyebrow}>A CLOSER LOOK</p>
+                            <h2 className={styles.title}>Materials, <em>in focus.</em></h2>
+                        </div>
+                        <p className={styles.intro}>Explore the cloth varieties available for your bedding.</p>
+                    </header>
+                </Reveal>
+                <div className={styles.materialList}>
+                    {visibleCloths.map((material, index) => (
+                        <Reveal key={material.id} delay={(index % 3) * 0.08}>
+                            <article className={styles.materialCard}>
+                                <div className={styles.materialVisual}>
+                                    <Image src={material.src} alt={material.alt} fill sizes="(max-width: 48rem) 90vw, 33vw" className={styles.materialImage} style={{ objectPosition: material.position }} />
+                                    <span className={styles.materialIndex}>{String(index + 1).padStart(2, '0')}</span>
                                 </div>
-                            </div>
-                        </motion.div>
+                                <div className={styles.materialInfo}>
+                                    <h3 className={styles.materialName}>{material.name}</h3>
+                                    {material.description && <p className={styles.materialDescription}>{material.description}</p>}
+                                    <div className={styles.materialMeta}>
+                                        {material.pricePerMeter !== null && <span className={styles.materialPrice}>₹{material.pricePerMeter.toLocaleString('en-IN')} / metre</span>}
+                                        <span aria-hidden="true">↗</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </Reveal>
                     ))}
+                    {visibleCloths.length === 0 && <p className={styles.emptyMessage}>Cloth photos will appear here.</p>}
                 </div>
             </div>
         </section>

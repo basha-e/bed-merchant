@@ -2,21 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import styles from './Navigation.module.css';
 
 export default function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
@@ -30,19 +21,15 @@ export default function Navigation() {
   }, []);
 
   const navLinks = [
-    { href: '#products', label: 'Products' },
-    { href: '#customize', label: 'Customize' },
-    { href: '#about', label: 'About' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/#our-work', label: 'Our work' },
+    { href: '/#products', label: 'Products' },
+    { href: '/quote', label: 'Get a quote' },
+    { href: '/#materials', label: 'Materials' },
+    { href: '/#contact', label: 'Contact' },
   ];
 
   return (
-    <motion.nav
-      className={`${styles.nav} ${isScrolled ? styles.scrolled : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-    >
+    <nav className={styles.nav}>
       <div className={styles.container}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
@@ -51,43 +38,39 @@ export default function Navigation() {
 
         {/* Desktop Navigation */}
         <ul className={styles.navLinks}>
-          {navLinks.map((link, index) => (
-            <motion.li
-              key={link.href}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 + 0.3 }}
-            >
+          {navLinks.map((link) => (
+            <li key={link.href}>
               <Link href={link.href} className={styles.navLink}>
                 {link.label}
               </Link>
-            </motion.li>
+            </li>
           ))}
         </ul>
 
         {/* CTA Button */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.6 }}
-        >
-          <Link href="#customize" className={styles.ctaButton}>
-            Get Custom Quote
+        <div>
+          <Link href="/quote" className={styles.ctaButton}>
+            Get a quote
           </Link>
-        </motion.div>
+        </div>
 
         {/* Mobile Menu Button */}
-        <button
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
           className={styles.mobileMenuButton}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
-          <span className={`${styles.hamburger} ${isMobileMenuOpen ? styles.open : ''}`}></span>
-        </button>
+          {isMobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </Button>
       </div>
 
       {/* Mobile Menu — uses class toggle instead of conditional render */}
-      <div className={`${styles.mobileMenu} ${isMobileMenuOpen ? styles.mobileMenuOpen : ''}`}>
+      <div id="mobile-navigation" className={`${styles.mobileMenu} ${isMobileMenuOpen ? styles.mobileMenuOpen : ''}`}>
         {navLinks.map((link) => (
           <Link
             key={link.href}
@@ -99,13 +82,13 @@ export default function Navigation() {
           </Link>
         ))}
         <Link
-          href="#customize"
+          href="/quote"
           className={styles.mobileCtaButton}
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          Get Custom Quote
+          Get a quote
         </Link>
       </div>
-    </motion.nav>
+    </nav>
   );
 }

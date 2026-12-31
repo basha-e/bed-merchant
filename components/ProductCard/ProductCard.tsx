@@ -1,7 +1,7 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import styles from './ProductCard.module.css';
 import type { Product } from '@/lib/types';
 
@@ -11,40 +11,19 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
     return (
-        <motion.div
-            className={styles.card}
-            whileHover={{ y: -8 }}
-            transition={{ duration: 0.3 }}
-        >
-            {/* Product Image */}
-            <div className={styles.imageContainer}>
-                <div className={styles.imagePlaceholder}>
-                    <span className={styles.placeholderIcon}>🛏️</span>
-                    <span className={styles.placeholderText}>{product.category}</span>
+        <Card className={styles.card}>
+            <CardContent className={styles.content}>
+                <div className={styles.cardTop}>
+                    <Badge variant="outline" className={styles.categoryBadge}>{product.category}</Badge>
+                    <span className={styles.serial}>{product._id.padStart(2, '0')}</span>
                 </div>
-                <div className={styles.categoryBadge}>{product.category}</div>
-            </div>
-
-            {/* Product Info */}
-            <div className={styles.content}>
+                <span className={styles.pattern} aria-hidden="true" />
                 <h3 className={styles.name}>{product.name}</h3>
-                <p className={styles.description}>{product.description}</p>
-
-                {/* Features */}
-                <div className={styles.features}>
-                    {product.features.map((feature, index) => (
-                        <span key={index} className={styles.feature}>
-                            {feature}
-                        </span>
-                    ))}
-                </div>
-
-                {/* Actions */}
+                <p className={styles.price}>₹{product.price.toLocaleString('en-IN')}</p>
                 <div className={styles.actions}>
-                    <button className={styles.btnPrimary}>View Details</button>
-                    <button className={styles.btnSecondary}>Customize</button>
+                    <Link href="/quote" className={styles.actionLink}>Get a quote <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 </div>
-            </div>
-        </motion.div>
+            </CardContent>
+        </Card>
     );
 }

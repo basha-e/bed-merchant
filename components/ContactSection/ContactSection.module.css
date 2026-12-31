@@ -1,330 +1,71 @@
-.section {
-    padding: var(--space-10) 0;
-    background: linear-gradient(180deg, var(--color-off-white) 0%, var(--color-cream) 100%);
-    position: relative;
-}
+.section { padding: clamp(5rem, 9vw, 8rem) 0; background: #e8dfd2; }
 
-/* Header */
-.header {
-    text-align: center;
-    margin-bottom: var(--space-12);
-}
+.header { margin-bottom: 2.5rem; }
 
 .title {
-    font-size: var(--font-size-4xl);
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-4);
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    font-weight: 400;
+    letter-spacing: -.06em;
 }
 
-.subtitle {
-    font-size: var(--font-size-lg);
-    color: var(--color-text-secondary);
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-/* Content Grid */
 .contentGrid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-10);
+    grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+    gap: clamp(2rem, 7vw, 7rem);
 }
 
-/* Form Container */
 .formContainer {
-    background: var(--color-white);
-    padding: var(--space-8);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--card);
 }
 
-.formTitle {
-    font-size: var(--font-size-2xl);
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-6);
+.formTitle,
+.detailsTitle {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 500;
 }
 
 .form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
+    display: grid;
+    gap: 1rem;
 }
 
 .formGroup {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-}
-
-.label {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-primary);
-}
-
-.input,
-.textarea {
-    padding: var(--space-4);
-    font-size: var(--font-size-base);
-    font-family: var(--font-body);
-    color: var(--color-text-primary);
-    background: var(--color-gray-100);
-    border: 2px solid var(--color-gray-200);
-    border-radius: var(--radius-md);
-    transition: all var(--transition-base);
-}
-
-.input:focus,
-.textarea:focus {
-    outline: none;
-    border-color: var(--color-terracotta);
-    background: var(--color-white);
-    box-shadow: 0 0 0 3px rgba(198, 123, 92, 0.1);
-}
-
-.inputError {
-    border-color: #dc2626;
-}
-
-.textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-.error {
-    font-size: var(--font-size-sm);
-    color: #dc2626;
-    margin-top: var(--space-1);
+    display: grid;
+    gap: 0.4rem;
 }
 
 .submitButton {
-    padding: var(--space-4) var(--space-6);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-white);
-    background: linear-gradient(135deg, var(--color-terracotta), var(--color-rust));
-    border: none;
-    border-radius: var(--radius-lg);
-    cursor: pointer;
-    transition: all var(--transition-base);
-    box-shadow: var(--shadow-md);
+    justify-self: start;
 }
 
-.submitButton:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
-
-.submitButton:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.successMessage {
-    padding: var(--space-4);
-    background: #dcfce7;
-    color: #166534;
-    border-radius: var(--radius-md);
-    font-weight: var(--font-weight-medium);
-    margin-bottom: var(--space-4);
-    text-align: center;
-}
-
-/* Info Container */
 .infoContainer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-}
-
-.contactDetails {
-    background: var(--color-white);
-    padding: var(--space-8);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-md);
-}
-
-.detailsTitle {
-    font-size: var(--font-size-2xl);
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-6);
-}
-
-.detailItem {
-    display: flex;
-    gap: var(--space-4);
-    margin-bottom: var(--space-5);
-}
-
-.detailItem:last-child {
-    margin-bottom: 0;
-}
-
-.detailIcon {
-    font-size: 1.5rem;
-    flex-shrink: 0;
-}
-
-.detailLabel {
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-1);
-}
-
-.detailValue {
-    font-size: var(--font-size-base);
-    color: var(--color-text-primary);
-    line-height: var(--line-height-relaxed);
+    align-self: start;
+    padding: 1rem 0;
 }
 
 .whatsappLink {
-    font-size: var(--font-size-base);
-    color: #25D366;
-    font-weight: var(--font-weight-semibold);
-    text-decoration: none;
     display: inline-flex;
+    min-height: 3rem;
     align-items: center;
-    gap: var(--space-2);
-    transition: all var(--transition-base);
+    padding: .7rem 1.1rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    color: var(--background);
+    font-weight: 600;
+    transition: background var(--transition-fast), transform var(--transition-fast);
 }
+.whatsappLink:hover { transform: translateY(-2px); background: var(--primary); }
 
-.whatsappLink:hover {
-    color: #128C7E;
-    transform: translateX(4px);
-}
+@media (max-width: 48rem) {
+    .section { padding: 3.5rem 0; }
+    .header { margin-bottom: 1.5rem; }
 
-/* Map Container */
-.mapContainer {
-    background: var(--color-white);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    height: 300px;
-}
-
-.mapPlaceholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--color-gray-100), var(--color-gray-200));
-    color: var(--color-text-secondary);
-}
-
-.mapIcon {
-    font-size: 3rem;
-    margin-bottom: var(--space-3);
-}
-
-.mapText {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-medium);
-    text-align: center;
-    line-height: var(--line-height-relaxed);
-}
-
-.mapSubtext {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-tertiary);
-}
-
-/* CTA */
-.cta {
-    background: linear-gradient(135deg, var(--color-terracotta), var(--color-rust));
-    padding: var(--space-8);
-    border-radius: var(--radius-xl);
-    text-align: center;
-    box-shadow: var(--shadow-lg);
-}
-
-.ctaText {
-    font-size: var(--font-size-lg);
-    color: var(--color-white);
-    margin-bottom: var(--space-5);
-    line-height: var(--line-height-relaxed);
-}
-
-.ctaButton {
-    padding: var(--space-4) var(--space-8);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-terracotta);
-    background: var(--color-white);
-    border: none;
-    border-radius: var(--radius-lg);
-    cursor: pointer;
-    transition: all var(--transition-base);
-    box-shadow: var(--shadow-md);
-}
-
-.ctaButton:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-xl);
-}
-
-/* Floating WhatsApp Button */
-.whatsappFloat {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-    cursor: pointer;
-    z-index: 1000;
-    transition: all var(--transition-base);
-}
-
-.whatsappFloat:hover {
-    box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
-}
-
-.whatsappIcon {
-    width: 32px;
-    height: 32px;
-    color: white;
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
     .contentGrid {
         grid-template-columns: 1fr;
-        gap: var(--space-8);
-    }
-}
-
-@media (max-width: 768px) {
-    .section {
-        padding: var(--space-8) 0;
-    }
-
-    .title {
-        font-size: var(--font-size-3xl);
-    }
-
-    .formContainer,
-    .contactDetails {
-        padding: var(--space-6);
-    }
-
-    .mapContainer {
-        height: 250px;
-    }
-
-    .cta {
-        padding: var(--space-6);
+        gap: 1.5rem;
     }
 }

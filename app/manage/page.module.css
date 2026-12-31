@@ -1,0 +1,2 @@
+.page { min-height: calc(100svh - 4.75rem); padding: clamp(2rem, 5vw, 4rem) 0; background: #f2eee6; }
+.shell { width: min(100% - 2rem, 76rem); margin-inline: auto; }

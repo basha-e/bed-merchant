@@ -1,5 +1,18 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+    agentRules: false,
+    experimental: {
+        agentUpgrade: false,
+    },
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "**.public.blob.vercel-storage.com",
+            },
+        ],
+    },
+};
 
 export default nextConfig;

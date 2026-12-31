@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import ProductCard from '../ProductCard/ProductCard';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import Reveal from '@/components/ui/Reveal';
 import styles from './ProductCatalog.module.css';
 import type { Product } from '@/lib/types';
 
@@ -32,76 +33,41 @@ export default function ProductCatalog({ products }: ProductCatalogProps) {
     return (
         <section id="products" className={styles.catalog}>
             <div className={styles.container}>
-                {/* Section Header */}
-                <motion.div
-                    className={styles.header}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <h2 className={styles.title}>Our Collection</h2>
-                    <p className={styles.subtitle}>
-                        Explore our curated selection of premium bedding crafted with care and precision.
-                        Each piece is designed to bring comfort and elegance to your home.
-                    </p>
-                </motion.div>
+                <Reveal>
+                    <div className={styles.header}>
+                        <div>
+                            <p className={styles.eyebrow}>FIND YOUR STARTING POINT</p>
+                            <h2 className={styles.title}>Made for the way you rest.</h2>
+                        </div>
+                        <p className={styles.intro}>Browse the collection, then make it your own.</p>
+                    </div>
+                </Reveal>
 
-                {/* Category Filter */}
-                <motion.div
+                <ToggleGroup
+                    aria-label="Filter products by category"
+                    value={[selectedCategory]}
+                    onValueChange={(value) => setSelectedCategory(value[0] ?? 'all')}
                     className={styles.filterContainer}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
                 >
                     {categories.map((category) => (
-                        <button
+                        <ToggleGroupItem
                             key={category}
-                            className={`${styles.filterButton} ${selectedCategory === category ? styles.active : ''
-                                }`}
-                            onClick={() => setSelectedCategory(category)}
+                            value={category}
+                            variant="outline"
+                            className={`${styles.filterButton} ${selectedCategory === category ? styles.active : ''}`}
                         >
                             {getCategoryDisplay(category)}
-                        </button>
+                        </ToggleGroupItem>
                     ))}
-                </motion.div>
+                </ToggleGroup>
 
-                {/* Product Grid */}
-                <motion.div
-                    className={styles.grid}
-                    layout
-                >
+                <div className={styles.grid}>
                     {filteredProducts.map((product, index) => (
-                        <motion.div
-                            key={product._id}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            layout
-                        >
+                        <Reveal key={product._id} delay={(index % 3) * 0.06}>
                             <ProductCard product={product} />
-                        </motion.div>
+                        </Reveal>
                     ))}
-                </motion.div>
-
-                {/* Custom Quote CTA */}
-                <motion.div
-                    className={styles.ctaSection}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <h3 className={styles.ctaTitle}>Need Something Custom?</h3>
-                    <p className={styles.ctaText}>
-                        We specialize in creating bespoke bedding tailored to your exact specifications.
-                    </p>
-                    <a href="#customize" className={styles.ctaButton}>
-                        Start Custom Design
-                    </a>
-                </motion.div>
+                </div>
             </div>
         </section>
     );
